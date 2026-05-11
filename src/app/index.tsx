@@ -11,6 +11,8 @@ export default function Index() {
       { backgroundColor: theme === "dark" ? "#121212" : "#F5F5F5" }
     ]}>
       <NoteAdd theme={theme} setTheme={setTheme} />
+
+      
     </View>
   );
 }

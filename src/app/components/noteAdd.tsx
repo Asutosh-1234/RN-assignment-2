@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { FlatList, Pressable, StyleSheet, Switch, Text, TextInput, View } from "react-native";
-import Notes, { type Note } from "./notes";
+import {  Pressable, StyleSheet, Switch, Text, TextInput, View } from "react-native";
+import  { type Note } from "./notes";
 import Search from './seacrh'
+import View2 from "./view2";
 
 interface NoteAddProps {
     theme: "light" | "dark";
@@ -16,6 +17,7 @@ export default function NoteAdd({ theme, setTheme }: NoteAddProps) {
     const [searchQuery, setSearchQuery] = useState<string>("");
 
     const [notes, setNote] = useState<Note[]>([]);
+    const [showView2, setShowView2] = useState<boolean>(false);
 
     const isDarkMode = theme === "dark";
 
@@ -55,52 +57,62 @@ export default function NoteAdd({ theme, setTheme }: NoteAddProps) {
                 </View>
             </View>
 
-            <Search searchQuery={searchQuery} setSearchQuery={setSearchQuery} theme={theme} />
+            {showView2 ? (
+                <View2 
+                    theme={theme} 
+                    filteredNotes={filteredNotes} 
+                    setNote={setNote} 
+                    searchQuery={searchQuery} 
+                    setSearchQuery={setSearchQuery} 
+                />
+            ) : (
+                <View>
+                    <TextInput
+                        style={[styles.titleInput, isDarkMode ? styles.inputDark : styles.inputLight]}
+                        placeholder="Title"
+                        placeholderTextColor={isDarkMode ? "#A0A0A0" : "#666"}
+                        onChangeText={setTitle}
+                        value={title}
+                    />
+                    <TextInput
+                        style={[styles.contentInput, isDarkMode ? styles.inputDark : styles.inputLight]}
+                        placeholder="Write your note here..."
+                        placeholderTextColor={isDarkMode ? "#A0A0A0" : "#666"}
+                        multiline
+                        numberOfLines={4}
+                        onChangeText={setContent}
+                        value={content}
+                    />
 
-            <TextInput
-                style={[styles.titleInput, isDarkMode ? styles.inputDark : styles.inputLight]}
-                placeholder="Title"
-                placeholderTextColor={isDarkMode ? "#A0A0A0" : "#666"}
-                onChangeText={setTitle}
-                value={title}
-            />
-            <TextInput
-                style={[styles.contentInput, isDarkMode ? styles.inputDark : styles.inputLight]}
-                placeholder="Write your note here..."
-                placeholderTextColor={isDarkMode ? "#A0A0A0" : "#666"}
-                multiline
-                numberOfLines={4}
-                onChangeText={setContent}
-                value={content}
-            />
+                    {error ? <Text style={styles.errorText}>{error}</Text> : null}
 
-            {error ? <Text style={styles.errorText}>{error}</Text> : null}
+                    <Pressable
+                        style={({ pressed }) => [
+                            styles.addButton,
+                            pressed && styles.addButtonPressed,
+                            !isDarkMode && styles.addButtonLight
+                        ]}
+                        onPress={handleAdd}
+                    >
+                        <Text style={[styles.addButtonText, !isDarkMode && styles.addButtonTextLight]}>Add Note</Text>
+                    </Pressable>
+                </View>
+            )}
 
+            <View style={[styles.divider, isDarkMode ? styles.dividerDark : styles.dividerLight]} />
+            
             <Pressable
                 style={({ pressed }) => [
                     styles.addButton,
                     pressed && styles.addButtonPressed,
                     !isDarkMode && styles.addButtonLight
                 ]}
-                onPress={handleAdd}
+                onPress={() => setShowView2(!showView2)}
             >
-                <Text style={[styles.addButtonText, !isDarkMode && styles.addButtonTextLight]}>Add Note</Text>
+                <Text style={[styles.addButtonText, !isDarkMode && styles.addButtonTextLight]}>
+                    {showView2 ? "Back to Add Note" : "View My Notes"}
+                </Text>
             </Pressable>
-
-            <View style={[styles.divider, isDarkMode ? styles.dividerDark : styles.dividerLight]} />
-
-            <FlatList
-                data={filteredNotes}
-                renderItem={({ item }) => <Notes note={item} setNote={setNote} theme={theme} />}
-                keyExtractor={(item) => item.createdAt.toISOString()}
-                contentContainerStyle={styles.listContent}
-                showsVerticalScrollIndicator={false}
-                ListEmptyComponent={
-                    <Text style={[styles.emptyText, isDarkMode ? styles.textDarkSecondary : styles.textLightSecondary]}>
-                        {searchQuery ? "No matching notes found" : "No notes yet. Add one above!"}
-                    </Text>
-                }
-            />
         </View>
     );
 }
