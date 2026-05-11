@@ -1,56 +1,61 @@
-# Welcome to your Expo app 👋
+# Modern Notes App 👋
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A premium, feature-rich notes application built with React Native and Expo. This app focuses on a clean, modern user experience with support for both Dark and Light modes.
 
-## Get started
+## ✨ Features
 
-1. Install dependencies
+- **Note Management**: Easily create and delete notes.
+- **Modern Theme Toggle**: Seamlessly switch between a sleek Dark mode and a clean Light mode.
+- **Smart Search**: Real-time searching and filtering of notes by title or content.
+- **Split-View Architecture**: Optimized views for note creation and list management.
+- **Responsive Design**: Polished UI with rounded corners, elevated cards, and smooth transitions.
+
+## 🛠️ Tech Stack
+
+- **Framework**: [Expo](https://expo.dev/) / React Native
+- **Language**: TypeScript
+- **Styling**: Native StyleSheet (Modern Design System)
+- **Routing**: Expo Router (File-based)
+
+## 📁 Project Structure
+
+```text
+src/app/
+├── index.tsx          # Entry point & Global Theme Provider
+├── _layout.tsx       # Root layout & Stack Navigation
+└── components/
+    ├── noteAdd.tsx    # Note creation form & View toggle logic
+    ├── view2.tsx      # Search & Notes list view
+    ├── notes.tsx      # Individual note card component
+    ├── seacrh.tsx     # Custom search input component
+```
+
+## 🚀 Getting Started
+
+1. **Install dependencies**
 
    ```bash
    npm install
    ```
 
-2. Start the app
+2. **Start the app**
 
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
+In the output, you can choose to open the app in:
 - [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
 - [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- [Expo Go](https://expo.dev/go) (Mobile device)
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## 🎨 Design Philosophy
 
-## Get a fresh project
+The app follows a **premium aesthetics** approach:
+- **Dark Mode**: Uses a `#121212` background with `#1E1E1E` elevated cards for depth.
+- **Light Mode**: Uses a soft `#F5F5F5` background with pure white cards.
+- **Accents**: Uses vibrant Purple (`#BB86FC`) for primary actions and soft Red (`#CF6679`) for destructive actions.
+- **Typography**: Employs bold headings and high-contrast text for excellent readability.
 
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+---
+Created for the RN Cohort Project - Assignment 2.
